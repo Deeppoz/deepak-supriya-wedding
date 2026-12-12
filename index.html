@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Noto+Serif+Kannada:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ivory:#fbf7f0;--paper:#f3eadc;--card:#fffdf9;--red:#9a1621;--red2:#c22d38;--deep:#6b0d15;--ink:#2b1d1b;--gold:#b48a3c;--goldl:#d9bd7a;
---noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+--noise:url("img/paper.webp")}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:var(--noise),var(--ivory);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;line-height:1.6;padding-bottom:env(safe-area-inset-bottom);overflow-x:clip}
@@ -37,7 +37,7 @@ button:disabled{opacity:.55;cursor:default}
 .rv.on{opacity:1;transform:none}
 
 /* Top menu, shown once the hero scrolls away */
-.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:.6rem;padding:.35rem .9rem;background:rgba(251,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--goldl);transform:translateY(-110%);transition:transform .45s ease}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:.6rem;padding:.35rem .9rem;background:rgba(251,247,240,.97);box-shadow:0 2px 14px rgba(107,13,21,.06);border-bottom:1px solid var(--goldl);transform:translateY(-110%);transition:transform .45s ease}
 .top.show{transform:none}
 .top .mono{font-family:'Pinyon Script',cursive;color:var(--red);font-size:1.7rem;line-height:1;text-decoration:none;flex:none;padding-right:.4rem}
 .top .links{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;margin-left:auto}
@@ -59,19 +59,20 @@ button:disabled{opacity:.55;cursor:default}
 .intro .msg small{display:block;letter-spacing:.22em;font-size:.85rem;color:var(--gold)}
 .intro .msg .om{font-size:2rem;line-height:1.5}
 .intro .msg .nm{font-family:'Pinyon Script',cursive;font-size:clamp(2.6rem,11vw,4.2rem);color:var(--red);line-height:1.4}
-.seal{position:absolute;z-index:3;top:50%;left:50%;width:132px;height:132px;margin:-66px 0 0 -66px;padding:0;border:none;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#e0545c,var(--red) 55%,var(--deep));color:#f6dcc0;font-family:'Pinyon Script',cursive;font-size:2.6rem;box-shadow:inset 0 0 0 9px rgba(0,0,0,.12),inset 0 0 0 11px rgba(255,220,200,.25),0 10px 30px rgba(107,13,21,.35);animation:pulse 2.4s infinite;transition:transform .6s,opacity .6s;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.seal{position:absolute;z-index:3;top:50%;left:50%;width:132px;height:132px;margin:-66px 0 0 -66px;padding:0;border:none;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#e0545c,var(--red) 55%,var(--deep));color:#f6dcc0;font-family:'Pinyon Script',cursive;font-size:2.6rem;box-shadow:inset 0 0 0 9px rgba(0,0,0,.12),inset 0 0 0 11px rgba(255,220,200,.25),0 10px 30px rgba(107,13,21,.35);transition:transform .6s,opacity .6s;text-shadow:0 1px 0 rgba(0,0,0,.35)}
 .seal:hover{background:radial-gradient(circle at 35% 30%,#ea666e,var(--red) 55%,var(--deep));color:#fff1e0}
 .intro .tap{position:absolute;bottom:14%;left:0;right:0;text-align:center;z-index:2;color:var(--gold);font-style:italic;transition:opacity .5s}
 .intro.open .seal{transform:scale(1.5) rotate(12deg);opacity:0;animation:none}
 .intro.open .msg,.intro.open .tap{opacity:0}
-@keyframes pulse{0%{box-shadow:inset 0 0 0 9px rgba(0,0,0,.12),inset 0 0 0 11px rgba(255,220,200,.25),0 0 0 0 rgba(154,22,33,.3),0 10px 30px rgba(107,13,21,.35)}50%{box-shadow:inset 0 0 0 9px rgba(0,0,0,.12),inset 0 0 0 11px rgba(255,220,200,.25),0 0 0 14px rgba(154,22,33,0),0 10px 30px rgba(107,13,21,.35)}}
+.seal:after{content:'';position:absolute;inset:0;border-radius:inherit;border:3px solid rgba(154,22,33,.45);animation:pulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.28);opacity:0}}
 
 /* Hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:3.2rem 1.25rem 3rem;background:var(--noise),radial-gradient(ellipse at 50% 0,#fffdf9 0,var(--ivory) 45%,var(--paper) 100%)}
 .hero:before{content:"";position:absolute;inset:14px;border:1px solid var(--goldl);outline:1px solid rgba(180,138,60,.35);outline-offset:-7px;pointer-events:none}
 .hero .om{font-size:1.9rem;line-height:1.5}
 .shubha{font-size:clamp(1.8rem,6.5vw,2.4rem);font-weight:700;color:var(--red);line-height:1.5}
-.names{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(3.2rem,12vw,5.6rem);line-height:1.2;margin:.2rem 0 0;padding:0 .2em;background:linear-gradient(100deg,var(--deep) 0%,var(--red2) 30%,#d79a4a 46%,var(--red2) 60%,var(--deep) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out infinite}
+.names{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(3.2rem,12vw,5.6rem);line-height:1.2;margin:.2rem 0 0;padding:0 .2em;background:linear-gradient(100deg,var(--deep) 0%,var(--red2) 30%,#d79a4a 46%,var(--red2) 60%,var(--deep) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out 1.5s 3}
 @keyframes foil{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .names i{font-size:.55em;font-style:normal;padding:0 .2em}
 .corner{position:absolute;width:120px;height:120px;color:var(--red);opacity:.13}
@@ -95,11 +96,21 @@ button:disabled{opacity:.55;cursor:default}
 .roles span{display:block;font-size:1rem;letter-spacing:.04em;font-weight:600}
 .roles small{display:block;font-size:.95rem;font-style:italic;opacity:.75;line-height:1.35}
 .deal{font-style:italic;color:var(--gold);font-size:1.15rem;margin-bottom:.8rem}
-svg .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.4s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-.8deg) translateY(0)}50%{transform:rotate(.8deg) translateY(-3px)}}
-.scene .cu{opacity:0}
-.scene.go .cu{animation:inU 1.4s cubic-bezier(.2,.8,.2,1) .25s forwards}
-@keyframes inU{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.stage{position:relative}
+.ov{position:absolute;pointer-events:none}
+.cpl{left:28.333%;top:11.4286%;width:43.553%;height:83.929%;opacity:0}
+.scene.go .cpl{animation:inU 1.4s cubic-bezier(.2,.8,.2,1) .25s forwards}
+@keyframes inU{from{opacity:0;transform:translateY(7%)}to{opacity:1;transform:none}}
+.cpl .sw{position:absolute;inset:0;transform-origin:50% 100%;animation:sway 4.4s ease-in-out infinite;will-change:transform}
+@keyframes sway{0%,100%{transform:rotate(-.8deg) translateY(0)}50%{transform:rotate(.8deg) translateY(-.6%)}}
+.cpl img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cpl .lo{clip-path:inset(49% -6% -2% -6%)}
+.cpl .up{clip-path:inset(-3% -6% 50.9% -6%);animation:bow 4.5s infinite;will-change:transform}
+@keyframes bow{0%,45%{transform:none;animation-timing-function:cubic-bezier(.4,0,.2,1)}60%,80%{transform:translateY(1.1%);animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{transform:none}}
+.fl1,.fl2{top:78.93%;width:7.333%;height:7.857%}.fl1{left:16%}.fl2{left:76.667%}
+.hts{left:41.667%;top:-9.286%;width:10.667%;height:23.571%}
+.ov svg{width:100%;height:100%;overflow:visible}
+.hero.idle *,.hero.idle *::before,.hero.idle *::after{animation-play-state:paused!important}
 svg .flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite}
 svg .halo{animation:halo 1.3s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.92,1.08) skewX(3deg)}60%{transform:scale(1.04,.95) skewX(-2deg)}}
@@ -109,8 +120,6 @@ svg .heart{transform-box:fill-box;transform-origin:center;animation:beat 1.6s ea
 svg .rise{animation:rise 5s ease-in infinite;opacity:0}
 svg .rise.r2{animation-delay:1.7s}svg .rise.r3{animation-delay:3.4s}
 @keyframes rise{10%{opacity:.9}100%{transform:translateY(-90px);opacity:0}}
-svg .swing{transform-box:fill-box;transform-origin:top center;animation:swing 3s ease-in-out infinite}
-@keyframes swing{50%{transform:rotate(4deg)}0%,100%{transform:rotate(-4deg)}}
 
 /* Invitation card */
 .card{position:relative;border:1px solid var(--red);outline:1px solid var(--goldl);outline-offset:-9px;border-radius:6px;padding:2.8rem 1.4rem;background:var(--card);box-shadow:0 22px 60px rgba(107,13,21,.12)}
@@ -245,7 +254,9 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
 .buddy.in{transform:none}
 .bimg{all:unset;cursor:pointer;display:block;width:100%;-webkit-tap-highlight-color:transparent}
 .bimg:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:12px}
-.bimg img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(60,10,15,.3));transform-origin:50% 100%;animation:dance 1.9s ease-in-out infinite}
+.bimg{position:relative}
+.bimg:before{content:'';position:absolute;left:14%;right:14%;bottom:-2px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,10,15,.32),transparent)}
+.bimg img{position:relative;width:100%;height:auto;display:block;transform-origin:50% 100%;animation:dance 1.9s ease-in-out infinite;will-change:transform}
 @keyframes dance{0%,100%{transform:rotate(-3deg) translateY(0)}25%{transform:rotate(3deg) translateY(-7px)}50%{transform:rotate(-2deg) translateY(0)}75%{transform:rotate(4deg) translateY(-4px)}}
 .buddy.jump .bimg img{animation:jump .8s ease}
 @keyframes jump{30%{transform:translateY(-44px) rotate(-14deg) scale(1.06)}62%{transform:translateY(0) rotate(9deg)}82%{transform:translateY(-8px) rotate(-3deg)}}
@@ -272,7 +283,7 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
 .music::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--goldl);opacity:0}
 .music.on::after{animation:ring 2.4s ease-out infinite}
 @keyframes ring{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.35);opacity:0}}
-@media(prefers-reduced-motion:reduce){*,svg *{animation:none!important;transition:none!important}svg .rise{opacity:1}.scene .cu,.rv{opacity:1;transform:none}.names{background-position:50% 0}}
+@media(prefers-reduced-motion:reduce){*,svg *{animation:none!important;transition:none!important}svg .rise{opacity:1}.scene .cpl,.rv{opacity:1;transform:none}.names{background-position:50% 0}}
 </style>
 </head>
 <body class="locked">
@@ -312,7 +323,7 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
   <div class="kn shubha">ಶುಭ ವಿವಾಹ</div>
   <h1 class="names" id="names"></h1>
 
-  <div class="scene" id="scene">
+  <div class="scene" id="scene"><div class="stage">
   <svg viewBox="0 0 600 560" role="img" aria-label="Deepak and Supriya greeting guests with a namaste under a garlanded arch, between two glowing brass lamps">
     <defs>
       <clipPath id="cTop"><rect x="-20" y="-20" width="680" height="511"/></clipPath>
@@ -324,8 +335,6 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
       <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c77a"/><stop offset=".5" stop-color="#b48a3c"/><stop offset="1" stop-color="#7d5a1f"/></linearGradient>
       <linearGradient id="stage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8242f"/><stop offset="1" stop-color="#6b0d15"/></linearGradient>
       <g id="diya">
-        <ellipse cx="0" cy="-34" rx="22" ry="22" fill="url(#halo)" class="halo"/>
-        <path class="flick" d="M0-50C6-40 7-33 0-27C-7-33-6-40 0-50Z" fill="url(#flame)"/>
         <path d="M-20-24Q0-12 20-24L16-14Q0-6-16-14Z" fill="url(#brass)"/>
         <rect x="-3" y="-14" width="6" height="34" fill="url(#brass)"/>
         <ellipse cx="0" cy="-2" rx="8" ry="3" fill="#b48a3c"/>
@@ -342,19 +351,20 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
     <use href="#fl" x="36" y="510" width="44" height="44" color="#c22d38"/><use href="#fl" x="520" y="510" width="44" height="44" color="#c22d38"/>
     <use href="#fl" x="70" y="524" width="26" height="26" color="#e0a33a"/><use href="#fl" x="504" y="524" width="26" height="26" color="#e0a33a"/>
     <use href="#diya" x="118" y="498"/><use href="#diya" x="482" y="498"/>
-    <g class="cu"><g class="sway"><g transform="translate(170 64) scale(.47)">
-      <image href="img/couple.webp" width="556" height="1000" clip-path="url(#cLow)"/>
-      <g transform="translate(0 490)"><g>
-        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 11;0 11;0 0" keyTimes="0;.45;.6;.8;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1" dur="4.5s" repeatCount="indefinite"/>
-        <g transform="translate(0 -490)"><image href="img/couple.webp" width="556" height="1000" clip-path="url(#cTop)"/></g>
-      </g></g>
-    </g></g></g>
+  </svg>
+  <div class="ov fl1" aria-hidden="true"><svg viewBox="-22 -56 44 44"><ellipse cx="0" cy="-34" rx="22" ry="22" fill="url(#halo)" class="halo"/><path class="flick" d="M0-50C6-40 7-33 0-27C-7-33-6-40 0-50Z" fill="url(#flame)"/></svg></div>
+  <div class="ov fl2" aria-hidden="true"><svg viewBox="-22 -56 44 44"><ellipse cx="0" cy="-34" rx="22" ry="22" fill="url(#halo)" class="halo"/><path class="flick" d="M0-50C6-40 7-33 0-27C-7-33-6-40 0-50Z" fill="url(#flame)"/></svg></div>
+  <div class="ov cpl" aria-hidden="true"><div class="sw">
+    <img class="lo" src="img/couple.webp" alt="" width="556" height="1000" decoding="async">
+    <img class="up" src="img/couple.webp" alt="" width="556" height="1000" decoding="async">
+  </div></div>
+  <div class="ov hts" aria-hidden="true"><svg viewBox="250 -52 64 132">
     <use class="heart" href="#hrt" x="272" y="50" width="26" height="26" color="#c22d38"/>
     <use class="rise" href="#hrt" x="279" y="42" width="11" height="12" color="#c22d38"/>
     <use class="rise r2" href="#hrt" x="265" y="46" width="8" height="9" color="#b48a3c"/>
     <use class="rise r3" href="#hrt" x="294" y="46" width="9" height="10" color="#9a1621"/>
-  </svg>
-  </div>
+  </svg></div>
+  </div></div>
 
   <div class="roles" id="roles"></div>
   <p class="deal" id="dealLine"></p>
@@ -574,10 +584,9 @@ let tm = `<path d="M70 84Q300 6 530 84" fill="none" stroke="#b48a3c" stroke-widt
 for (let i = 0; i <= 22; i++) {
   const t = i / 22, x = qp(t, 70, 300, 530), y = qp(t, 84, 6, 84);
   tm += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${i % 2 ? '#c22d38' : '#e0a33a'}"/>`;
-  if (i % 2 === 1 && (i < 5 || i > 17)) tm += `<g class="swing"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 16}" stroke="#b48a3c"/><circle cx="${x}" cy="${y + 10}" r="3.2" fill="#e0a33a"/><circle cx="${x}" cy="${y + 17}" r="3" fill="#c22d38"/></g>`;
+  if (i % 2 === 1 && (i < 5 || i > 17)) tm += `<g><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 16}" stroke="#b48a3c"/><circle cx="${x}" cy="${y + 10}" r="3.2" fill="#e0a33a"/><circle cx="${x}" cy="${y + 17}" r="3" fill="#c22d38"/></g>`;
 }
 $('toran').innerHTML = tm;
-if (calm) document.querySelectorAll('animateTransform').forEach(a => a.remove());
 
 // Scroll reveal
 const io = 'IntersectionObserver' in window && !calm ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
@@ -594,6 +603,7 @@ $('seal').onclick = () => {
 // Top menu appears once the hero has scrolled away
 const navIo = new IntersectionObserver(([e]) => $('topnav').classList.toggle('show', !e.isIntersecting), { threshold: .15 });
 navIo.observe($('home'));
+new IntersectionObserver(([e]) => $('home').classList.toggle('idle', !e.isIntersecting)).observe($('home'));
 
 // Falling petals
 for (let i = 0; i < 14; i++) {
