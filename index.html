@@ -70,7 +70,7 @@ button:disabled{opacity:.55;cursor:default}
 /* Hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:3.2rem 1.25rem 3rem;background:var(--noise),radial-gradient(ellipse at 50% 0,#fffdf9 0,var(--ivory) 45%,var(--paper) 100%)}
 .hero:before{content:"";position:absolute;inset:14px;border:1px solid var(--goldl);outline:1px solid rgba(180,138,60,.35);outline-offset:-7px;pointer-events:none}
-.hero .om{font-size:1.9rem;line-height:1.5}
+.hero .gan{display:block;width:clamp(100px,25vw,130px);height:auto;margin:0 auto .3rem;filter:brightness(.78) contrast(1.35) saturate(1.35)}
 .shubha{font-size:clamp(1.8rem,6.5vw,2.4rem);font-weight:700;color:var(--red);line-height:1.5}
 .names{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(3.2rem,12vw,5.6rem);line-height:1.2;margin:.2rem 0 0;padding:0 .2em;background:linear-gradient(100deg,var(--deep) 0%,var(--red2) 30%,#d79a4a 46%,var(--red2) 60%,var(--deep) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out 1.5s 3}
 @keyframes foil{0%,100%{background-position:100% 0}50%{background-position:0 0}}
@@ -243,7 +243,7 @@ textarea{min-height:96px;resize:vertical}
 
 footer{text-align:center;padding:3.6rem 1rem calc(3.6rem + env(safe-area-inset-bottom));background:var(--noise),radial-gradient(ellipse at 50% 0,var(--red),var(--deep) 70%);color:#f7e9d6}
 footer .kn{color:var(--goldl)}
-footer .gan{display:block;width:96px;height:96px;margin:0 auto .5rem;color:#fbe9cf;--ga:var(--goldl);--gf:rgba(217,189,122,.35);--gt:#ffd27a;--gk:#fff6e6;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+footer .gan{display:block;width:150px;height:auto;margin:0 auto .6rem;filter:drop-shadow(0 4px 14px rgba(0,0,0,.25))}
 footer .nm{font-family:'Pinyon Script',cursive;font-size:3.2rem;color:#fff3e2;line-height:1.4}
 footer .await{color:var(--goldl);font-style:italic;margin-top:1.2rem}
 footer ul{list-style:none;padding:0;margin:.3rem 0 1.6rem}
@@ -295,15 +295,6 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
 <use href="#p" transform="rotate(45)"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(135)"/>
 <use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(225)"/><use href="#p" transform="rotate(270)"/><use href="#p" transform="rotate(315)"/></g>
 <circle r="9" fill="#fbf7f0"/><circle r="4.5" fill="currentColor"/></symbol>
-<symbol id="ganesh" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M44 36Q46 22 60 12Q74 22 76 36Z" style="fill:var(--gf,#e7c879);stroke:var(--ga,#b48a3c)" stroke-width="2.4"/><path d="M47 30H73" style="stroke:var(--ga,#b48a3c)" stroke-width="2"/><circle cx="60" cy="9" r="2.6" style="fill:var(--ga,#b48a3c)" stroke="none"/>
-<path d="M42 40Q60 30 78 40"/><path d="M42 40C26 30 12 42 16 58C19 70 30 74 40 66"/><path d="M78 40C94 30 108 42 104 58C101 70 90 74 80 66"/>
-<path d="M24 48C22 56 26 62 32 62" style="stroke:var(--ga,#b48a3c)" stroke-width="2"/><path d="M96 48C98 56 94 62 88 62" style="stroke:var(--ga,#b48a3c)" stroke-width="2"/>
-<path d="M42 40C40 50 45 56 54 58"/><path d="M78 40C80 50 75 56 66 58"/>
-<path d="M47 50Q51 47 55 50" stroke-width="2.4"/><path d="M65 50Q69 47 73 50" stroke-width="2.4"/><path d="M60 36V44" style="stroke:var(--gt,#c22d38)" stroke-width="2.2"/><circle cx="60" cy="47" r="1.8" style="fill:var(--gt,#c22d38)" stroke="none"/>
-<path d="M54 58C53 74 54 86 46 96C40 103 30 100 32 92C33 87 40 88 39 93" stroke-width="3.4"/><path d="M66 58C67 74 64 92 52 104" stroke-width="3.4"/>
-<path d="M57 70H63M57 80H62M54 90H59" style="stroke:var(--ga,#b48a3c)" stroke-width="1.6"/><path d="M72 66Q80 74 82 82Q75 78 69 73" style="fill:var(--gk,#fffdf9)" stroke-width="2.2"/>
-</g></symbol>
 <symbol id="hrt" viewBox="-13 -3 26 26"><path d="M0 5C-5-3-13 1-12 8-11 14-4 18 0 22 4 18 11 14 12 8 13 1 5-3 0 5Z" fill="currentColor"/></symbol>
 <symbol id="cnr" viewBox="0 0 40 40"><path d="M2 38V14Q2 2 14 2H38M8 38V18Q8 8 18 8H38" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="14" cy="14" r="2.4" fill="currentColor"/></symbol>
 <symbol id="i-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M9 6.5 12 3.5 15 6.5 12 9.5Z"/></g></symbol>
@@ -328,7 +319,7 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
 <main>
 <section class="hero" id="home">
   <svg class="corner tl"><use href="#fl"/></svg><svg class="corner br"><use href="#fl"/></svg>
-  <div class="kn om">ॐ</div>
+  <img class="gan" src="img/ganesha.webp" alt="Lord Ganesha" width="360" height="360">
   <div class="kn" style="font-size:1rem">॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ॥</div>
   <div class="kn shubha">ಶುಭ ವಿವಾಹ</div>
   <h1 class="names" id="names"></h1>
@@ -483,7 +474,7 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
 </main>
 
 <footer>
-  <svg class="gan" role="img" aria-label="Lord Ganesha"><use href="#ganesh"/></svg>
+  <img class="gan" src="img/ganesha.webp" alt="Lord Ganesha" width="360" height="360" loading="lazy">
   <div class="kn" style="font-size:1rem">॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ॥</div>
   <div class="nm" id="footNames"></div>
   <p id="footDate"></p>
