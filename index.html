@@ -243,6 +243,7 @@ textarea{min-height:96px;resize:vertical}
 
 footer{text-align:center;padding:3.6rem 1rem calc(3.6rem + env(safe-area-inset-bottom));background:var(--noise),radial-gradient(ellipse at 50% 0,var(--red),var(--deep) 70%);color:#f7e9d6}
 footer .kn{color:var(--goldl)}
+footer .gan{display:block;width:96px;height:96px;margin:0 auto .5rem;color:#fbe9cf;--ga:var(--goldl);--gf:rgba(217,189,122,.35);--gt:#ffd27a;--gk:#fff6e6;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
 footer .nm{font-family:'Pinyon Script',cursive;font-size:3.2rem;color:#fff3e2;line-height:1.4}
 footer .await{color:var(--goldl);font-style:italic;margin-top:1.2rem}
 footer ul{list-style:none;padding:0;margin:.3rem 0 1.6rem}
@@ -294,6 +295,15 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
 <use href="#p" transform="rotate(45)"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(135)"/>
 <use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(225)"/><use href="#p" transform="rotate(270)"/><use href="#p" transform="rotate(315)"/></g>
 <circle r="9" fill="#fbf7f0"/><circle r="4.5" fill="currentColor"/></symbol>
+<symbol id="ganesh" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 36Q46 22 60 12Q74 22 76 36Z" style="fill:var(--gf,#e7c879);stroke:var(--ga,#b48a3c)" stroke-width="2.4"/><path d="M47 30H73" style="stroke:var(--ga,#b48a3c)" stroke-width="2"/><circle cx="60" cy="9" r="2.6" style="fill:var(--ga,#b48a3c)" stroke="none"/>
+<path d="M42 40Q60 30 78 40"/><path d="M42 40C26 30 12 42 16 58C19 70 30 74 40 66"/><path d="M78 40C94 30 108 42 104 58C101 70 90 74 80 66"/>
+<path d="M24 48C22 56 26 62 32 62" style="stroke:var(--ga,#b48a3c)" stroke-width="2"/><path d="M96 48C98 56 94 62 88 62" style="stroke:var(--ga,#b48a3c)" stroke-width="2"/>
+<path d="M42 40C40 50 45 56 54 58"/><path d="M78 40C80 50 75 56 66 58"/>
+<path d="M47 50Q51 47 55 50" stroke-width="2.4"/><path d="M65 50Q69 47 73 50" stroke-width="2.4"/><path d="M60 36V44" style="stroke:var(--gt,#c22d38)" stroke-width="2.2"/><circle cx="60" cy="47" r="1.8" style="fill:var(--gt,#c22d38)" stroke="none"/>
+<path d="M54 58C53 74 54 86 46 96C40 103 30 100 32 92C33 87 40 88 39 93" stroke-width="3.4"/><path d="M66 58C67 74 64 92 52 104" stroke-width="3.4"/>
+<path d="M57 70H63M57 80H62M54 90H59" style="stroke:var(--ga,#b48a3c)" stroke-width="1.6"/><path d="M72 66Q80 74 82 82Q75 78 69 73" style="fill:var(--gk,#fffdf9)" stroke-width="2.2"/>
+</g></symbol>
 <symbol id="hrt" viewBox="-13 -3 26 26"><path d="M0 5C-5-3-13 1-12 8-11 14-4 18 0 22 4 18 11 14 12 8 13 1 5-3 0 5Z" fill="currentColor"/></symbol>
 <symbol id="cnr" viewBox="0 0 40 40"><path d="M2 38V14Q2 2 14 2H38M8 38V18Q8 8 18 8H38" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="14" cy="14" r="2.4" fill="currentColor"/></symbol>
 <symbol id="i-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M9 6.5 12 3.5 15 6.5 12 9.5Z"/></g></symbol>
@@ -473,6 +483,7 @@ footer .btn:hover{background:var(--goldl);color:var(--deep)}
 </main>
 
 <footer>
+  <svg class="gan" role="img" aria-label="Lord Ganesha"><use href="#ganesh"/></svg>
   <div class="kn" style="font-size:1rem">॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ॥</div>
   <div class="nm" id="footNames"></div>
   <p id="footDate"></p>
@@ -513,7 +524,7 @@ const CONFIG = {
   },
   families: [                                  // groom's family is first
     { title: "The Groom's Family", name: "Deepak Poojari", line: "Son of Mr. Eshwar Poojari & Mrs. Gayathri Poojari, Boppanahalli, Sirsi", extra: "Brother: Darshit Poojari", extraPhone: "919901339201", extraShow: "99013 39201", img: "img/darshit.webp", phone: "917349114349", show: "73491 14349" },
-    { title: "The Bride's Family", name: "Supriya S.H",    line: "Daughter of Mr. Sundaramurthy P. & Mrs. Hemalatha S., Shivamogga", extra: "Brother: Madhusudan S.H", extraPhone: "916364546330", extraShow: "63645 46330", phone: "918310174847", show: "83101 74847" }
+    { title: "The Bride's Family", name: "Supriya S.H",    line: "Daughter of Mr. Sundaramurthy P. & Mrs. Hemalatha S., Shivamogga", extra: "Brother: Madhusudan S.H", extraPhone: "916364546330", extraShow: "63645 46330" }
   ],
   rsvpPhone: "917349114349",                   // RSVPs from this site go to the groom's family
   events: [
@@ -654,7 +665,7 @@ $('evList').innerHTML = C.events.map(e => { const d = evDate(e); return `<div cl
 
 // Families (pictures already in the page are reused so their paths always resolve)
 const asset = p => [...document.images].find(im => im.getAttribute('src') === p || im.src.endsWith('/' + p))?.src || p;
-$('fam').innerHTML = C.families.map(f => `<div class="rv"><svg><use href="#fl"/></svg><h3>${esc(f.title)}</h3><strong>${esc(f.name)}</strong><p>${esc(f.line)}</p>${f.img ? `<span class="kid"><img src="${asset(f.img)}" alt="${esc(f.extra)}"></span>` : ''}<small>${esc(f.extra)}</small>${f.extraPhone ? `<a class="kin" href="tel:+${f.extraPhone}" aria-label="Call ${esc(f.extra.replace(/^Brother: /, ''))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+${f.extraPhone.slice(0, 2)} ${esc(f.extraShow)}</a>` : ''}<span class="num">Family: +${f.phone.slice(0, 2)} ${esc(f.show)}</span><a class="btn small" href="tel:+${f.phone}">Call</a></div>`).join('');
+$('fam').innerHTML = C.families.map(f => `<div class="rv"><svg><use href="#fl"/></svg><h3>${esc(f.title)}</h3><strong>${esc(f.name)}</strong><p>${esc(f.line)}</p>${f.img ? `<span class="kid"><img src="${asset(f.img)}" alt="${esc(f.extra)}"></span>` : ''}<small>${esc(f.extra)}</small>${f.phone && f.extraPhone ? `<a class="kin" href="tel:+${f.extraPhone}" aria-label="Call ${esc(f.extra.replace(/^Brother: /, ''))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+${f.extraPhone.slice(0, 2)} ${esc(f.extraShow)}</a>` : ''}${f.phone ? `<span class="num">Family: +${f.phone.slice(0, 2)} ${esc(f.show)}</span><a class="btn small" href="tel:+${f.phone}">Call</a>` : f.extraPhone ? `<span class="num">+${f.extraPhone.slice(0, 2)} ${esc(f.extraShow)}</span><a class="btn small" href="tel:+${f.extraPhone}">Call ${esc(f.extra.replace(/^Brother: /, '').split(' ')[0])}</a>` : ''}</div>`).join('');
 
 // Groom's friends slider (only shown when names are filled in)
 if (C.friends.length) {
